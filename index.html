@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Glass Card Component</title>
+    <style>
+      /* Premium Glass Card Component */
+/* Dark premium theme with glassmorphism & soft glow effects */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Premium Dark Color Palette */
+    --bg-primary: #0a0a0e;
+    --bg-secondary: #12121a;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --accent-primary: #7c3aed;
+    --accent-secondary: #10b981;
+    --text-primary: #ffffff;
+    --text-secondary: #a1a1aa;
+    --glow-primary: rgba(124, 58, 237, 0.5);
+    --glow-secondary: rgba(16, 185, 129, 0.4);
+    
+    /* Animation durations */
+    --transition-fast: 0.2s ease-out;
+    --transition-smooth: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-glow: 0.6s ease-in-out;
+}
+
+/* Base Styles */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+    min-height: 100vh;
+    padding: 2rem;
+    overflow-x: hidden;
+}
+
+/* Glass Card Container - Responsive Grid */
+.glass-card-container {
+    max-width: 1200px;
+    margin: 0 auto 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+}
+
+/* Main Glass Card Component */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: all var(--transition-smooth);
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Premium Glow Effect on Hover */
+.glass-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 
+        0 25px 50px rgba(0, 0, 0, 0.4),
+        0 0 0 1px var(--glass-border),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        0 0 32px var(--glow-primary);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* Secondary Card Variant */
+.glass-card.secondary:hover {
+    box-shadow: 
+        0 25px 50px rgba(0, 0, 0, 0.4),
+        0 0 32px var(--glow-secondary);
+}
+
+/* Card Header */
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.status-badge {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    box-shadow: 0 0 12px currentColor;
+    animation: pulse 2s infinite;
+}
+
+.status-badge.online {
+    background: #10b981;
+    color: var(--glow-secondary);
+}
+
+.status-badge.offline {
+    background: #ef4444;
+    animation: none;
+}
+
+.card-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    flex: 1;
+}
+
+.card-action {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0.25rem;
+    border-radius: 8px;
+    transition: all var(--transition-fast);
+}
+
+.card-action:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+    transform: scale(1.1);
+}
+
+/* Stats Grid */
+.card-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-value {
+    display: block;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.stat-label {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+/* Progress Bar */
+.card-progress {
+    margin-bottom: 2rem;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 0.75rem;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+    border-radius: 4px;
+    transition: width var(--transition-smooth);
+    box-shadow: 0 0 12px var(--glow-primary);
+}
+
+.progress-text {
+    font-size: 0.875rem;
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+/* Premium Buttons */
+.card-footer {
+    display: flex;
+    gap: 1rem;
+}
+
+.btn-primary,
+.btn-secondary {
+    flex: 1;
+    padding: 0.875rem 1.5rem;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all var(--transition-smooth);
+    backdrop-filter: blur(10px);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--accent-primary), #8b5cf6);
+    color: white;
+    box-shadow: 0 8px 24px var(--glow-primary);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 32px var(--glow-primary);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+    border: 1px solid var(--glass-border);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    body {
+        padding: 1rem;
+    }
+    
+    .glass-card-container {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .glass-card {
+        padding: 1.5rem;
+    }
+    
+    .card-footer {
+        flex-direction: column;
+    }
+    
+    .card-stats {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .card-stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .stat-value {
+        font-size: 1.5rem;
+    }
+}
+
+/* Smooth Animations */
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.glass-card {
+    animation: slideInUp 0.6s ease-out;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--glass-bg);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+    </style>
+</head>
+<body>
+    <!-- Premium Glass Effect Card Component -->
+    <!-- Edit Colors, Values, etc. According to you -->
+    <!-- Please Follow ms if you like my creations -->
+    <div class="glass-card-container">
+        <div class="glass-card" data-card-id="1">
+            <div class="card-header">
+                <div class="status-badge online"></div>
+                <h3 class="card-title">Premium Analytics</h3>
+                <button class="card-action" data-action="expand">⋮</button>
+            </div>
+            <div class="card-stats">
+                <div class="stat-item">
+                    <span class="stat-value" data-value="12.4K">0</span>
+                    <span class="stat-label">Visitors</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" data-value="89">0</span>
+                    <span class="stat-label">Conversion</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" data-value="2.1M">$0</span>
+                    <span class="stat-label">Revenue</span>
+                </div>
+            </div>
+            <div class="card-progress">
+                <div class="progress-bar">
+                    <div class="progress-fill" data-progress="75"></div>
+                </div>
+                <span class="progress-text">75% Goal Achieved</span>
+            </div>
+            <div class="card-footer">
+                <button class="btn-primary">View Details</button>
+                <button class="btn-secondary">Export Data</button>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="glass-card-container">
+        <div class="glass-card secondary" data-card-id="2">
+            <div class="card-header">
+                <div class="status-badge offline"></div>
+                <h3 class="card-title">Abrar Khan </h3>
+            </div>
+            <div class="card-content">
+                <p>Designer of this Element</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+      // Premium Glass Card Interactivity
+
+/**
+ * Premium Glass Card Component
+ * Features: Counter animations, Progress bars, Hover effects, Responsive
+ * Usage: Simply include HTML, CSS, JS - fully functional out of the box
+ */
+
+class GlassCard {
+    constructor() {
+        this.initCounters();
+        this.initProgressBars();
+        this.initButtons();
+        this.initMenuToggle();
+    }
+
+    // Animated Number Counters
+    initCounters() {
+        const counters = document.querySelectorAll('.stat-value[data-value]');
+        
+        const animateCounter = (el) => {
+            const target = parseFloat(el.dataset.value);
+            const unit = el.textContent.trim() === '0' ? '' : el.textContent.match(/[A-Za-z$%]+/)?.[0] || '';
+            const duration = 2000;
+            
+            let start = 0;
+            const increment = target / (duration / 16);
+            
+            const updateCounter = () => {
+                start += increment;
+                if (start < target) {
+                    el.textContent = Math.floor(start) + unit;
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    el.textContent = target + unit;
+                }
+            };
+            updateCounter();
+        };
+
+        // Trigger animation on scroll into view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counters = entry.target.querySelectorAll('.stat-value[data-value]');
+                    counters.forEach(animateCounter);
+                    observer.unobserve(entry.target);
+                }
+            });
+        });
+
+        document.querySelectorAll('.glass-card').forEach(card => {
+            observer.observe(card);
+        });
+    }
+
+    // Smooth Progress Bar Animation
+    initProgressBars() {
+        const progressBars = document.querySelectorAll('.progress-fill[data-progress]');
+        
+        progressBars.forEach(bar => {
+            const percentage = bar.dataset.progress;
+            bar.style.width = '0%';
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            bar.style.width = percentage + '%';
+                        }, 300);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            });
+            
+            observer.observe(bar);
+        });
+    }
+
+    // Button Ripple Effect
+    initButtons() {
+        const buttons = document.querySelectorAll('.btn-primary, .btn-secondary, .card-action');
+        
+        buttons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                this.createRipple(e, button);
+            });
+            
+            // Mobile tap feedback
+            button.addEventListener('touchstart', (e) => {
+                button.style.transform = 'scale(0.95)';
+            });
+            
+            button.addEventListener('touchend', () => {
+                button.style.transform = '';
+            });
+        });
+    }
+
+    createRipple(event, button) {
+        const ripple = document.createElement('span');
+        const rect = button.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        const x = event.clientX - rect.left - size / 2;
+        const y = event.clientY - rect.top - size / 2;
+        
+        ripple.style.cssText = `
+            position: absolute;
+            width: ${size}px;
+            height: ${size}px;
+            left: ${x}px;
+            top: ${y}px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: scale(0);
+            animation: ripple 0.6s linear;
+            pointer-events: none;
+        `;
+        
+        button.style.position = 'relative';
+        button.appendChild(ripple);
+        
+        setTimeout(() => {
+            ripple.remove();
+        }, 600);
+    }
+
+    // Card Menu Toggle
+    initMenuToggle() {
+        const actions = document.querySelectorAll('.card-action[data-action="expand"]');
+        
+        actions.forEach(action => {
+            action.addEventListener('click', () => {
+                const card = action.closest('.glass-card');
+                card.classList.toggle('expanded');
+            });
+        });
+    }
+}
+
+// Dynamic CSS for Ripple Animation
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes ripple {
+        to {
+            transform: scale(4);
+            opacity: 0;
+        }
+    }
+`;
+document.head.appendChild(style);
+
+// Initialize when DOM loads
+document.addEventListener('DOMContentLoaded', () => {
+    new GlassCard();
+});
+
+// Export for reusability
+window.GlassCard = GlassCard;
+    </script>
+</body>
+  </html>
